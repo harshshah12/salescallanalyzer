@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Call Detail — Sales Call Intelligence{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <a href="/" class="back-link">← Back to Dashboard</a>
+  <div id="call-status-badge"></div>
+</div>
+
+<div id="call-loading" class="loading-state">Loading call data...</div>
+<div id="call-content" style="display:none">
+
+  <!-- Summary Row -->
+  <div class="two-col">
+    <div class="card">
+      <h2>Call Summary</h2>
+      <p id="call-summary"></p>
+      <div class="meta-row">
+        <span>Agent: <strong id="meta-agent"></strong></span>
+        <span>Customer: <strong id="meta-customer"></strong></span>
+        <span>Duration: <strong id="meta-duration"></strong></span>
+      </div>
+    </div>
+    <div class="card score-card">
+      <h2>Overall Score</h2>
+      <div class="big-score" id="overall-score"></div>
+      <div class="sentiment-badge" id="sentiment-badge"></div>
+    </div>
+  </div>
+
+  <!-- Audio Player -->
+  <div class="card" id="audio-card" style="display:none">
+    <h2>Recording</h2>
+    <audio id="audio-player" controls style="width:100%"></audio>
+  </div>
+
+  <!-- Talk Time -->
+  <div class="two-col">
+    <div class="card">
+      <h2>Talk Time</h2>
+      <div class="talk-time-bar">
+        <div class="talk-agent" id="talk-agent-bar"></div>
+        <div class="talk-customer" id="talk-customer-bar"></div>
+      </div>
+      <div class="talk-legend">
+        <span class="legend-agent">Agent: <strong id="talk-agent-pct"></strong></span>
+        <span class="legend-customer">Customer: <strong id="talk-customer-pct"></strong></span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Agent Performance</h2>
+      <div id="agent-scores"></div>
+    </div>
+  </div>
+
+  <!-- Keywords + Questionnaire -->
+  <div class="two-col">
+    <div class="card">
+      <h2>Keywords</h2>
+      <div id="keywords-tags"></div>
+    </div>
+    <div class="card">
+      <h2>Discovery Questionnaire</h2>
+      <ul id="questionnaire-list" class="checklist"></ul>
+    </div>
+  </div>
+
+  <!-- Action Items + Observations -->
+  <div class="two-col">
+    <div class="card">
+      <h2>Action Items</h2>
+      <ul id="action-items-list" class="action-list"></ul>
+    </div>
+    <div class="card">
+      <h2>Observations</h2>
+      <div class="observations">
+        <div>
+          <h3 class="obs-positive">Positive</h3>
+          <ul id="obs-positive-list"></ul>
+        </div>
+        <div>
+          <h3 class="obs-negative">Negative</h3>
+          <ul id="obs-negative-list"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transcript -->
+  <div class="card">
+    <h2>Transcript</h2>
+    <div id="transcript-segments" class="transcript"></div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const CALL_ID = "{{ call_id }}";
+</script>
+<script src="/static/js/call_detail.js"></script>
+{% endblock %}

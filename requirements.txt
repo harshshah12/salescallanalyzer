@@ -1,0 +1,73 @@
+# ============================================================
+# Sales Call Intelligence Platform — Python Dependencies
+# Python 3.10+ required
+# ============================================================
+
+# ----------------------------
+# Web Framework
+# ----------------------------
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+python-multipart==0.0.9          # File upload support (audio files)
+starlette==0.37.2
+
+# ----------------------------
+# Database — MongoDB
+# ----------------------------
+pymongo==4.7.1
+motor==3.4.0                     # Async MongoDB driver for FastAPI
+beanie==1.26.0                   # ODM (Object Document Mapper) for MongoDB + Pydantic
+
+# ----------------------------
+# AI / LLM — OpenAI
+# ----------------------------
+openai==1.35.3                   # GPT-4o + Whisper API (transcription & analysis)
+tiktoken==0.7.0                  # Token counting utility
+
+# ----------------------------
+# Audio Processing
+# ----------------------------
+pydub==0.25.1                    # Audio file manipulation & format conversion
+ffmpeg-python==0.2.0             # FFmpeg bindings (requires system ffmpeg)
+librosa==0.10.2                  # Audio analysis & duration detection
+soundfile==0.12.1                # Audio file I/O
+
+# ----------------------------
+# Data Validation & Settings
+# ----------------------------
+pydantic==2.7.3
+pydantic-settings==2.3.1         # .env / environment variable management
+python-dotenv==1.0.1
+
+# ----------------------------
+# Utility & Helpers
+# ----------------------------
+httpx==0.27.0                    # Async HTTP client (internal API calls)
+aiofiles==23.2.1                 # Async file I/O
+python-jose[cryptography]==3.3.0 # JWT tokens (auth)
+passlib[bcrypt]==1.7.4           # Password hashing
+tenacity==8.3.0                  # Retry logic for OpenAI API calls
+structlog==24.2.0                # Structured logging
+rich==13.7.1                     # Pretty terminal output / logging
+
+# ----------------------------
+# Date & Time
+# ----------------------------
+python-dateutil==2.9.0
+
+# ----------------------------
+# Testing
+# ----------------------------
+pytest==8.2.2
+pytest-asyncio==0.23.7
+httpx==0.27.0                    # Used as async test client with FastAPI
+mongomock-motor==0.0.21          # In-memory MongoDB mock for unit tests
+pytest-cov==5.0.0
+
+# ----------------------------
+# Dev / Linting (optional)
+# ----------------------------
+black==24.4.2
+isort==5.13.2
+flake8==7.0.0
+mypy==1.10.0

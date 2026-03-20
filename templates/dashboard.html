@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Sales Call Intelligence{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <button class="btn btn-primary" onclick="openUploadModal()">+ Upload Call</button>
+</div>
+
+<!-- Stats Cards -->
+<div class="stats-grid" id="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Total Calls</div>
+    <div class="stat-value" id="stat-total">—</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Avg Score</div>
+    <div class="stat-value" id="stat-score">—</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Avg Duration</div>
+    <div class="stat-value" id="stat-duration">—</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Action Items</div>
+    <div class="stat-value" id="stat-actions">—</div>
+  </div>
+</div>
+
+<!-- Sentiment + Keywords -->
+<div class="two-col">
+  <div class="card">
+    <h2>Sentiment Split</h2>
+    <div id="sentiment-bars"></div>
+  </div>
+  <div class="card">
+    <h2>Top Keywords</h2>
+    <div id="keywords-list"></div>
+  </div>
+</div>
+
+<!-- Calls Table -->
+<div class="card">
+  <h2>Recent Calls</h2>
+  <table class="calls-table" id="calls-table">
+    <thead>
+      <tr>
+        <th>Agent</th>
+        <th>Customer</th>
+        <th>Duration</th>
+        <th>Score</th>
+        <th>Sentiment</th>
+        <th>Status</th>
+        <th>Date</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="calls-tbody">
+      <tr><td colspan="8" class="loading">Loading...</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Upload Modal -->
+<div class="modal-overlay" id="upload-modal" style="display:none">
+  <div class="modal">
+    <h2>Upload Call Recording</h2>
+    <form id="upload-form" enctype="multipart/form-data">
+      <div class="form-group">
+        <label>Audio File <span class="hint">(MP3, WAV, M4A, OGG, FLAC, WEBM)</span></label>
+        <input type="file" name="file" accept=".mp3,.mp4,.wav,.m4a,.ogg,.webm,.flac" required />
+      </div>
+      <div id="upload-status" class="upload-status"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeUploadModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Upload & Analyze</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}
